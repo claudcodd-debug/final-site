@@ -1183,8 +1183,6 @@ i[lang="la"] {
 
 .poem__note {
   max-width: 26rem;
-  padding-left: var(--space-m);
-  border-left: var(--line-thick) solid var(--color-accent);
 }
 
 @media (min-width: 62em) {
@@ -1776,8 +1774,6 @@ i[lang="la"] {
 /* :has(): додаткові запитання з'являються лише тоді, коли вони потрібні */
 .form__extra {
   display: none;
-  padding-left: var(--space-m);
-  border-left: var(--line-thick) solid var(--color-accent);
 }
 
 .form:has(.choice__input--kids:checked) .form__extra--kids,
