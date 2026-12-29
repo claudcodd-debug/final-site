@@ -95,7 +95,7 @@
   /* Час анімацій */
   --time-fast: 160ms;
   --time-slow: 700ms;
-  --time-adapt: 2600ms;
+  --time-adapt: 1500ms;
 
   /* Розміри */
   --size-page: 76rem;
