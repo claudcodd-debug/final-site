@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Сузір'я: карти й підказки | Шоста величина</title>
+    <meta name="description" content="Карти дванадцяти сузір'їв для спостережень без телескопа: найяскравіші зорі, народні назви та місяці, коли їх видно ввечері.">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@300..700,0..100&amp;family=STIX+Two+Text:ital@1&amp;display=swap">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Перейти до вмісту</a>
+
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="index.html">
+          <svg class="logo__mark" viewBox="0 0 48 24" aria-hidden="true">
+            <circle cx="8" cy="12" r="7" />
+            <circle cx="20.5" cy="12" r="3.5" />
+            <circle cx="29" cy="12" r="2.5" />
+            <circle cx="36" cy="12" r="1.75" />
+            <circle cx="41.5" cy="12" r="1.25" />
+            <circle cx="46" cy="12" r="0.75" />
+          </svg>
+          Шоста величина
+        </a>
+
+        <button class="menu-button" type="button" popovertarget="site-menu">Меню</button>
+
+        <div class="menu" id="site-menu" popover>
+          <nav class="nav" aria-label="Головне меню">
+            <ul class="nav__list">
+              <li><a class="nav__link" href="index.html">Головна</a></li>
+              <li><a class="nav__link" href="catalog.html" aria-current="page">Сузір'я</a></li>
+              <li><a class="nav__link" href="item.html">Оріон</a></li>
+              <li><a class="nav__link" href="about.html">Про клуб</a></li>
+              <li><a class="nav__link" href="contact.html">Записатися</a></li>
+            </ul>
+          </nav>
+
+          <fieldset class="theme">
+            <legend class="visually-hidden">Тема сайту</legend>
+            <label class="theme__option">
+              <input class="theme__input theme__input--auto" type="radio" name="theme" value="auto" checked>
+              Авто
+            </label>
+            <label class="theme__option">
+              <input class="theme__input theme__input--light" type="radio" name="theme" value="light">
+              День
+            </label>
+            <label class="theme__option">
+              <input class="theme__input theme__input--dark" type="radio" name="theme" value="dark">
+              Ніч
+            </label>
+            <label class="theme__option">
+              <input class="theme__input theme__input--red" type="radio" name="theme" value="red">
+              Червона
+            </label>
+          </fieldset>
+        </div>
+      </div>
+    </header>
+
+    <main class="main" id="content">
+      <div class="container">
+        <div class="page-head">
+          <h1 class="page-head__title">Сузір'я, які варто впізнавати</h1>
+          <p class="page-head__lead">
+            На картах є всі зорі до величини 5,8: майже все, що око бачить із темного поля. З міста шукайте
+            лише найбільші кружки.
+          </p>
+        </div>
+
+        <div class="catalog">
+          <fieldset class="filter">
+            <legend class="filter__legend">Коли дивитеся?</legend>
+            <div class="filter__options">
+              <label class="pill">
+                <input class="pill__input pill__input--all" type="radio" name="season" value="all" checked>
+                Усі
+              </label>
+              <label class="pill">
+                <input class="pill__input pill__input--winter" type="radio" name="season" value="winter">
+                Зима
+              </label>
+              <label class="pill">
+                <input class="pill__input pill__input--spring" type="radio" name="season" value="spring">
+                Весна
+              </label>
+              <label class="pill">
+                <input class="pill__input pill__input--summer" type="radio" name="season" value="summer">
+                Літо
+              </label>
+              <label class="pill">
+                <input class="pill__input pill__input--autumn" type="radio" name="season" value="autumn">
+                Осінь
+              </label>
+            </div>
+          </fieldset>
+
+          <div aria-live="polite">
+            <p class="season season--all">Дванадцять сузір'їв, з яких зручно починати. Усі видно з України без телескопа.</p>
+            <p class="season season--winter">Взимку темніє рано, а яскравих зір найбільше. Вже о сьомій вечора Оріон стоїть на південному сході.</p>
+            <p class="season season--spring">Навесні Ківш піднімається просто над головою. Від його ручки легко знайти Арктур, а під ним самим лежить Лев.</p>
+            <p class="season season--summer">Ночі короткі, зате Чумацький Шлях проходить через зеніт. Шукайте Літній трикутник: Вега, Денеб, Альтаїр.</p>
+            <p class="season season--autumn">Яскравих зір восени мало, зате високо стоїть Андромеда, а в ній видно сусідню галактику.</p>
+          </div>
+
+          <div class="cards">
+            <article class="card card--winter">
+              <div class="card__plate">
+                <img class="card__map" src="img/orion.svg" alt="Карта Оріона: чотирикутник із яскравих зір і три зорі Пояса посередині" width="480" height="360">
+              </div>
+              <h2 class="card__title"><a class="card__link" href="item.html">Оріон</a> <i class="card__latin" lang="la">Orion</i></h2>
+              <p>Три зорі Пояса в один ряд, над ними червона Бетельгейзе, під ними блакитний Рігель. З нього починають усі.</p>
+              <p>Є докладна сторінка: сім головних зір, карта пошуку, поради.</p>
+              <dl class="card__facts">
+                <div class="card__fact">
+                  <dt>Найяскравіша:</dt>
+                  <dd>Рігель, 0,18</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Народна назва:</dt>
+                  <dd>Косарі</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Видно ввечері:</dt>
+                  <dd>грудень – березень</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Покажемо:</dt>
+                  <dd><time datetime="2027-01-09">9 січня</time></dd>
+                </div>
+              </dl>
+            </article>
+            <article class="card card--winter">
+              <div class="card__plate">
+                <img class="card__map" src="img/taurus.svg" alt="Карта Тельця: довгі роги, Альдебаран і купка Плеяд" width="480" height="360">
+              </div>
+              <h2 class="card__title">Телець <i class="card__latin" lang="la">Taurus</i></h2>
+              <p>Червонуватий Альдебаран позначає око бика. Праворуч і вище сидить щільна купка Плеяд: порахуйте, скільки зір у ній бачите.</p>
+              <dl class="card__facts">
+                <div class="card__fact">
+                  <dt>Найяскравіша:</dt>
+                  <dd>Альдебаран, 0,87</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Народна назва:</dt>
+                  <dd>Стожари (це Плеяди)</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Видно ввечері:</dt>
+                  <dd>листопад – березень</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Покажемо:</dt>
+                  <dd><time datetime="2027-01-09">9 січня</time></dd>
+                </div>
+              </dl>
+            </article>
+            <article class="card card--winter">
+              <div class="card__plate">
+                <img class="card__map" src="img/gemini.svg" alt="Карта Близнюків: два паралельні ланцюжки зір, що починаються від Кастора й Поллукса" width="480" height="360">
+              </div>
+              <h2 class="card__title">Близнюки <i class="card__latin" lang="la">Gemini</i></h2>
+              <p>Кастор і Поллукс стоять поруч, як голови двох братів. Поллукс яскравіший, хоча літера β дісталася саме йому.</p>
+              <dl class="card__facts">
+                <div class="card__fact">
+                  <dt>Найяскравіша:</dt>
+                  <dd>Поллукс, 1,16</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Видно ввечері:</dt>
+                  <dd>січень – квітень</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Покажемо:</dt>
+                  <dd><time datetime="2027-02-06">6 лютого</time></dd>
+                </div>
+              </dl>
+            </article>
+            <article class="card card--spring">
+              <div class="card__plate">
+                <img class="card__map" src="img/ursa-major.svg" alt="Карта Великої Ведмедиці: Ківш із семи яскравих зір і довгі лапи" width="480" height="360" loading="lazy">
+              </div>
+              <h2 class="card__title">Велика Ведмедиця <i class="card__latin" lang="la">Ursa Major</i></h2>
+              <p>Сім зір Ковша в Україні ніколи не заходять. Дві крайні вказують на Полярну, а біля Міцара гострий зір помітить Алькор.</p>
+              <dl class="card__facts">
+                <div class="card__fact">
+                  <dt>Найяскравіша:</dt>
+                  <dd>Аліот, 1,76</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Народна назва:</dt>
+                  <dd>Великий Віз</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Видно ввечері:</dt>
+                  <dd>цілий рік, навесні найвище</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Покажемо:</dt>
+                  <dd><time datetime="2027-04-10">10 квітня</time></dd>
+                </div>
+              </dl>
+            </article>
+            <article class="card card--spring">
+              <div class="card__plate">
+                <img class="card__map" src="img/leo.svg" alt="Карта Лева: серп гриви праворуч і трикутник хвоста ліворуч" width="480" height="360" loading="lazy">
+              </div>
+              <h2 class="card__title">Лев <i class="card__latin" lang="la">Leo</i></h2>
+              <p>Голова й грива схожі на серп або на знак питання навпаки. Крапка під ним і є Регул.</p>
+              <dl class="card__facts">
+                <div class="card__fact">
+                  <dt>Найяскравіша:</dt>
+                  <dd>Регул, 1,36</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Видно ввечері:</dt>
+                  <dd>березень – травень</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Покажемо:</dt>
+                  <dd><time datetime="2027-03-06">6 березня</time></dd>
+                </div>
+              </dl>
+            </article>
+            <article class="card card--spring">
+              <div class="card__plate">
+                <img class="card__map" src="img/bootes.svg" alt="Карта Волопаса: фігура, схожа на повітряного змія, з Арктуром унизу" width="480" height="360" loading="lazy">
+              </div>
+              <h2 class="card__title">Волопас <i class="card__latin" lang="la">Boötes</i></h2>
+              <p>Продовжте дугу ручки Ковша, і вона приведе до Арктура, найяскравішої зорі північної половини неба.</p>
+              <dl class="card__facts">
+                <div class="card__fact">
+                  <dt>Найяскравіша:</dt>
+                  <dd>Арктур, −0,05</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Видно ввечері:</dt>
+                  <dd>квітень – серпень</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Покажемо:</dt>
+                  <dd><time datetime="2027-05-08">8 травня</time></dd>
+                </div>
+              </dl>
+            </article>
+            <article class="card card--summer">
+              <div class="card__plate">
+                <img class="card__map" src="img/lyra.svg" alt="Карта Ліри: маленький паралелограм і яскрава Вега поруч" width="480" height="360" loading="lazy">
+              </div>
+              <h2 class="card__title">Ліра <i class="card__latin" lang="la">Lyra</i></h2>
+              <p>Маленький паралелограм біля дуже яскравої Веги. Світло від неї летить до нас 25 років.</p>
+              <dl class="card__facts">
+                <div class="card__fact">
+                  <dt>Найяскравіша:</dt>
+                  <dd>Вега, 0,03</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Видно ввечері:</dt>
+                  <dd>червень – жовтень</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Покажемо:</dt>
+                  <dd><time datetime="2027-07-31">31 липня</time></dd>
+                </div>
+              </dl>
+            </article>
+            <article class="card card--summer">
+              <div class="card__plate">
+                <img class="card__map" src="img/cygnus.svg" alt="Карта Лебедя: хрест на тлі Чумацького Шляху" width="480" height="360" loading="lazy">
+              </div>
+              <h2 class="card__title">Лебідь <i class="card__latin" lang="la">Cygnus</i></h2>
+              <p>Великий хрест летить уздовж Чумацького Шляху. Денеб на хвості дуже далеко: понад тисячу світлових років.</p>
+              <dl class="card__facts">
+                <div class="card__fact">
+                  <dt>Найяскравіша:</dt>
+                  <dd>Денеб, 1,25</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Народна назва:</dt>
+                  <dd>Хрест</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Видно ввечері:</dt>
+                  <dd>червень – листопад</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Покажемо:</dt>
+                  <dd><time datetime="2027-08-28">28 серпня</time></dd>
+                </div>
+              </dl>
+            </article>
+            <article class="card card--summer">
+              <div class="card__plate">
+                <img class="card__map" src="img/aquila.svg" alt="Карта Орла: розправлені крила й Альтаїр угорі" width="480" height="360" loading="lazy">
+              </div>
+              <h2 class="card__title">Орел <i class="card__latin" lang="la">Aquila</i></h2>
+              <p>Альтаїр і дві тьмяніші зорі обабіч стоять в один ряд. У народі тут бачили дівчину з відрами.</p>
+              <dl class="card__facts">
+                <div class="card__fact">
+                  <dt>Найяскравіша:</dt>
+                  <dd>Альтаїр, 0,76</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Народна назва:</dt>
+                  <dd>Дівчина з відрами</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Видно ввечері:</dt>
+                  <dd>липень – жовтень</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Покажемо:</dt>
+                  <dd><time datetime="2027-07-31">31 липня</time></dd>
+                </div>
+              </dl>
+            </article>
+            <article class="card card--autumn">
+              <div class="card__plate">
+                <img class="card__map" src="img/cassiopeia.svg" alt="Карта Кассіопеї: п'ять зір у формі літери W" width="480" height="360" loading="lazy">
+              </div>
+              <h2 class="card__title">Кассіопея <i class="card__latin" lang="la">Cassiopeia</i></h2>
+              <p>П'ять зір складаються в літеру W або M, залежно від пори ночі. Як і Ківш, ніколи не заходить.</p>
+              <dl class="card__facts">
+                <div class="card__fact">
+                  <dt>Найяскравіша:</dt>
+                  <dd>Наві, 2,15</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Народна назва:</dt>
+                  <dd>Пасіка, Борона</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Видно ввечері:</dt>
+                  <dd>цілий рік, восени найвище</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Покажемо:</dt>
+                  <dd><time datetime="2027-11-27">27 листопада</time></dd>
+                </div>
+              </dl>
+            </article>
+            <article class="card card--autumn">
+              <div class="card__plate">
+                <img class="card__map" src="img/andromeda.svg" alt="Карта Андромеди: ланцюжки зір і знак галактики біля них" width="480" height="360" loading="lazy">
+              </div>
+              <h2 class="card__title">Андромеда <i class="card__latin" lang="la">Andromeda</i></h2>
+              <p>Тьмяна видовжена пляма біля середини сузір'я є галактикою. Її світло летіло до вас 2,5 мільйона років.</p>
+              <dl class="card__facts">
+                <div class="card__fact">
+                  <dt>Найяскравіша:</dt>
+                  <dd>Альферац, 2,07</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Видно ввечері:</dt>
+                  <dd>вересень – січень</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Покажемо:</dt>
+                  <dd><time datetime="2027-10-30">30 жовтня</time></dd>
+                </div>
+              </dl>
+            </article>
+            <article class="card card--autumn">
+              <div class="card__plate">
+                <img class="card__map" src="img/pegasus.svg" alt="Карта Пегаса: великий квадрат і вигнута шия коня" width="480" height="360" loading="lazy">
+              </div>
+              <h2 class="card__title">Пегас <i class="card__latin" lang="la">Pegasus</i></h2>
+              <p>Великий квадрат перевіряє темряву: на добре темному небі всередині нього видно 14 зір, а в передмісті лише дві.</p>
+              <dl class="card__facts">
+                <div class="card__fact">
+                  <dt>Найяскравіша:</dt>
+                  <dd>Еніф, 2,38</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Видно ввечері:</dt>
+                  <dd>вересень – грудень</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Покажемо:</dt>
+                  <dd><time datetime="2027-10-02">2 жовтня</time></dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </div>
+
+        <aside class="section legend" aria-labelledby="legend-title">
+          <h2 class="section__title" id="legend-title">Як читати карти</h2>
+          <ul class="legend__list">
+            <li class="legend__item">
+              <span class="legend__sign"><img src="img/sign-size.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span>Більший кружок означає яскравішу зорю, а не ближчу чи більшу.</span>
+            </li>
+            <li class="legend__item">
+              <span class="legend__sign"><img src="img/sign-color.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span>Блакитні зорі гарячі, червонуваті холодніші.</span>
+            </li>
+            <li class="legend__item">
+              <span class="legend__sign"><img src="img/sign-galaxy.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span>Червоний овал позначає галактику.</span>
+            </li>
+            <li class="legend__item">
+              <span class="legend__sign"><img src="img/sign-milky-way.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span>Блакитна тінь показує Чумацький Шлях: що густіша, то він яскравіший.</span>
+            </li>
+          </ul>
+          <p>Народні назви взято з української Вікіпедії, величини зір із зоряного каталогу.</p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="prose">
+          <p class="footer__title">Шоста величина</p>
+          <p class="footer__legal">
+            Навчальний проєкт. Клуб і його виїзди вигадані, а зорі справжні: карти побудовано за
+            координатами зір із відкритих даних
+            <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a>.
+          </p>
+        </div>
+        <nav aria-label="Сторінки сайту">
+          <ul class="footer__list">
+            <li><a class="footer__link" href="catalog.html">Усі сузір'я</a></li>
+            <li><a class="footer__link" href="item.html">Оріон зблизька</a></li>
+            <li><a class="footer__link" href="about.html#calendar">Календар виїздів</a></li>
+            <li><a class="footer__link" href="contact.html">Запис на виїзд</a></li>
+          </ul>
+        </nav>
+        <address class="contact">
+          Київ<br>
+          <a class="footer__link" href="mailto:hello@shosta-velychyna.example">hello@shosta-velychyna.example</a>
+        </address>
+      </div>
+    </footer>
+  </body>
+</html>

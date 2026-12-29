@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Сторінку не знайдено | Шоста величина</title>
+    <meta name="description" content="Такої сторінки немає. Поверніться на головну або відкрийте каталог сузір'їв.">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@300..700,0..100&amp;family=STIX+Two+Text:ital@1&amp;display=swap">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Перейти до вмісту</a>
+
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="index.html">
+          <svg class="logo__mark" viewBox="0 0 48 24" aria-hidden="true">
+            <circle cx="8" cy="12" r="7" />
+            <circle cx="20.5" cy="12" r="3.5" />
+            <circle cx="29" cy="12" r="2.5" />
+            <circle cx="36" cy="12" r="1.75" />
+            <circle cx="41.5" cy="12" r="1.25" />
+            <circle cx="46" cy="12" r="0.75" />
+          </svg>
+          Шоста величина
+        </a>
+
+        <button class="menu-button" type="button" popovertarget="site-menu">Меню</button>
+
+        <div class="menu" id="site-menu" popover>
+          <nav class="nav" aria-label="Головне меню">
+            <ul class="nav__list">
+              <li><a class="nav__link" href="index.html">Головна</a></li>
+              <li><a class="nav__link" href="catalog.html">Сузір'я</a></li>
+              <li><a class="nav__link" href="item.html">Оріон</a></li>
+              <li><a class="nav__link" href="about.html">Про клуб</a></li>
+              <li><a class="nav__link" href="contact.html">Записатися</a></li>
+            </ul>
+          </nav>
+
+          <fieldset class="theme">
+            <legend class="visually-hidden">Тема сайту</legend>
+            <label class="theme__option">
+              <input class="theme__input theme__input--auto" type="radio" name="theme" value="auto" checked>
+              Авто
+            </label>
+            <label class="theme__option">
+              <input class="theme__input theme__input--light" type="radio" name="theme" value="light">
+              День
+            </label>
+            <label class="theme__option">
+              <input class="theme__input theme__input--dark" type="radio" name="theme" value="dark">
+              Ніч
+            </label>
+            <label class="theme__option">
+              <input class="theme__input theme__input--red" type="radio" name="theme" value="red">
+              Червона
+            </label>
+          </fieldset>
+        </div>
+      </div>
+    </header>
+
+    <main class="main" id="content">
+      <div class="container message">
+        <div class="prose">
+          <h1 class="page-head__title">Тут темно навіть для нас</h1>
+          <p>Такої сторінки немає: можливо, в адресі помилка.</p>
+          <p>Перейдіть до <a href="catalog.html">каталогу сузір'їв</a> або почніть спочатку.</p>
+          <p><a class="button" href="index.html">На головну</a></p>
+        </div>
+        <div class="message__map">
+          <img class="message__image" src="img/orion-city.svg" alt="" width="480" height="480">
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="prose">
+          <p class="footer__title">Шоста величина</p>
+          <p class="footer__legal">
+            Навчальний проєкт. Клуб і його виїзди вигадані, а зорі справжні: карти побудовано за
+            координатами зір із відкритих даних
+            <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a>.
+          </p>
+        </div>
+        <nav aria-label="Сторінки сайту">
+          <ul class="footer__list">
+            <li><a class="footer__link" href="catalog.html">Усі сузір'я</a></li>
+            <li><a class="footer__link" href="item.html">Оріон зблизька</a></li>
+            <li><a class="footer__link" href="about.html#calendar">Календар виїздів</a></li>
+            <li><a class="footer__link" href="contact.html">Запис на виїзд</a></li>
+          </ul>
+        </nav>
+        <address class="contact">
+          Київ<br>
+          <a class="footer__link" href="mailto:hello@shosta-velychyna.example">hello@shosta-velychyna.example</a>
+        </address>
+      </div>
+    </footer>
+  </body>
+</html>

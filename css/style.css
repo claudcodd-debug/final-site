@@ -1,0 +1,1936 @@
+/*
+  Шоста величина: стилі сайту.
+
+  Зміст
+  1. Токени: світла тема
+  2. Токени: темна тема і червоне світло (модуль A)
+  3. Reset
+  4. База
+  5. Контейнер і секції
+  6. Кнопки й посилання
+  7. Шапка, меню, перемикач теми
+  8. Hero і карта неба (модуль C)
+  9. Шкала величин
+  10. Виїзди
+  11. Картки сузір'їв
+  12. Фільтр каталогу (модуль C)
+  13. Цитата
+  14. Банер із панорамою
+  15. Сторінка сузір'я (модуль C)
+  16. Таблиці
+  17. Про клуб: кроки, запитання
+  18. Форма (модуль C)
+  19. Прості сторінки: 404, підтвердження
+  20. Підвал
+  21. Утиліти
+  22. Менше руху
+*/
+
+/* ===== 1. Токени: світла тема ===== */
+
+/* Світла тема схожа на друкований атлас: темні зорі на білому папері. */
+:root {
+  color-scheme: light;
+
+  /* Кольори */
+  --color-bg: #eef4fb;
+  --color-surface: #fff;
+  --color-tint: #dbe7f5;
+  --color-text: #14213d;
+  --color-muted: #465677;
+  --color-line: #b4c6de;
+  --color-control: #6b7fa3;
+  --color-link: #1f4e9c;
+  --color-accent: #ffc93c;
+  --color-accent-strong: #ffb400;
+  --color-on-accent: #14213d;
+  --color-alert: #a83210;
+  --color-on-photo: #fff;
+  --color-photo-shade: rgb(8 14 32 / 55%);
+
+  /* Карти й фото підлаштовуються під тему фільтром */
+  --color-chart: #fff;
+  --filter-chart: none;
+  --filter-photo: none;
+
+  /* Тіні */
+  --shadow-panel: 0 0.75rem 2rem rgb(31 78 156 / 14%);
+  --shadow-disc: 0 1.5rem 4rem rgb(31 78 156 / 18%);
+
+  /* Відступи. Друге число в min() спрацьовує лише тоді, коли шрифт браузера
+     збільшено на вузькому екрані: інакше відступи з'їли б місце для тексту */
+  --space-3xs: 0.25rem;
+  --space-2xs: min(0.5rem, 2.5vw);
+  --space-xs: min(0.75rem, 3.75vw);
+  --space-s: min(1rem, 5vw);
+  --space-m: min(1.5rem, 7.5vw);
+  --space-l: min(2.25rem, 11.25vw);
+  --space-xl: min(3.5rem, 17.5vw);
+  --space-2xl: clamp(3.5rem, 2.25rem + 5vw, 6.5rem);
+  --gutter: min(clamp(1rem, 0.5rem + 2.5vw, 2.5rem), 5vw);
+
+  /* Шрифти. min(…, vw) не дає довгому слову вилізти за вузький екран,
+     коли в браузері збільшено шрифт */
+  --font-main: "Geologica", "Segoe UI", system-ui, sans-serif;
+  --font-latin: "STIX Two Text", "Georgia", serif;
+  --text-s: 0.9375rem;
+  --text-m: 1.0625rem;
+  --text-l: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  --text-xl: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
+  --text-2xl: min(clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem), 12vw);
+  --text-3xl: min(clamp(2.25rem, 1.5rem + 3.4vw, 4.25rem), 14vw);
+  --weight-text: 350;
+  --weight-strong: 600;
+  --leading-text: 1.6;
+  --leading-tight: 1.12;
+
+  /* Рамки й радіуси */
+  --line-thin: 1px;
+  --line-thick: 2px;
+  --line-focus: 3px;
+  --radius-s: 0.375rem;
+  --radius-m: 0.875rem;
+  --radius-full: 99rem;
+
+  /* Час анімацій */
+  --time-fast: 160ms;
+  --time-slow: 700ms;
+  --time-adapt: 2600ms;
+
+  /* Розміри */
+  --size-page: 76rem;
+  --size-text: 40rem;
+  --size-touch: 2.75rem;
+}
+
+/* ===== 2. Токени: темна тема і червоне світло (модуль A) ===== */
+
+/* Автоматично: у системі ввімкнено темний режим, а людина не вибрала іншого. */
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(.theme__input--light:checked, .theme__input--red:checked)) {
+    color-scheme: dark;
+
+    --color-bg: #0b1430;
+    --color-surface: #14204a;
+    --color-tint: #1d2d60;
+    --color-text: #e9effb;
+    --color-muted: #aebcdb;
+    --color-line: #34477a;
+    --color-control: #7f93c4;
+    --color-link: #a5c6ff;
+    --color-accent: #ffd257;
+    --color-accent-strong: #ffe08a;
+    --color-alert: #ffa184;
+    --color-chart: #0f1a3c;
+    --color-photo-shade: rgb(8 14 32 / 45%);
+    --filter-chart: invert(1) hue-rotate(180deg);
+    --filter-photo: brightness(0.9);
+    --shadow-panel: 0 0.75rem 2rem rgb(3 7 20 / 55%);
+    --shadow-disc: 0 0 5rem rgb(165 198 255 / 16%);
+  }
+}
+
+/* Вручну: «Ніч». Токени ті самі, що й вище: CSS не вміє об'єднати
+   медіазапит і селектор в одне правило. */
+:root:has(.theme__input--dark:checked) {
+  color-scheme: dark;
+
+  --color-bg: #0b1430;
+  --color-surface: #14204a;
+  --color-tint: #1d2d60;
+  --color-text: #e9effb;
+  --color-muted: #aebcdb;
+  --color-line: #34477a;
+  --color-control: #7f93c4;
+  --color-link: #a5c6ff;
+  --color-accent: #ffd257;
+  --color-accent-strong: #ffe08a;
+  --color-alert: #ffa184;
+  --color-chart: #0f1a3c;
+  --color-photo-shade: rgb(8 14 32 / 45%);
+  --filter-chart: invert(1) hue-rotate(180deg);
+  --filter-photo: brightness(0.9);
+  --shadow-panel: 0 0.75rem 2rem rgb(3 7 20 / 55%);
+  --shadow-disc: 0 0 5rem rgb(165 198 255 / 16%);
+}
+
+/* Вручну: «Червона». Червоне світло не збиває звикання очей до темряви,
+   тому на спостереженнях ліхтарики й карти роблять червоними. */
+:root:has(.theme__input--red:checked) {
+  color-scheme: dark;
+
+  --color-bg: #140000;
+  --color-surface: #230404;
+  --color-tint: #380808;
+  --color-text: #ff8b78;
+  --color-muted: #ea6a55;
+  --color-line: #5e1a12;
+  --color-control: #b4412f;
+  --color-link: #ffab9b;
+  --color-accent: #ff5a40;
+  --color-accent-strong: #ff8068;
+  --color-on-accent: #140000;
+  --color-alert: #ffc2b5;
+  --color-on-photo: #ffab9b;
+  --color-chart: #1b0202;
+  --color-photo-shade: rgb(20 0 0 / 60%);
+  --filter-chart: invert(1) grayscale(1) brightness(0.7) sepia(1) saturate(9) hue-rotate(-42deg);
+  --filter-photo: grayscale(1) brightness(0.6) sepia(1) saturate(7) hue-rotate(-42deg);
+  --shadow-panel: 0 0.75rem 2rem rgb(0 0 0 / 60%);
+  --shadow-disc: 0 0 5rem rgb(255 90 64 / 12%);
+}
+
+/* ===== 3. Reset ===== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  text-size-adjust: 100%;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ul[class],
+ol[class] {
+  padding: 0;
+  list-style: none;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+/* ===== 4. База ===== */
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-main);
+  font-size: var(--text-m);
+  font-weight: var(--weight-text);
+  line-height: var(--leading-text);
+  overflow-wrap: anywhere;
+  transition: background-color var(--time-slow), color var(--time-slow);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--color-link);
+  text-underline-offset: 0.2em;
+  transition: color var(--time-fast);
+}
+
+a:hover {
+  color: var(--color-text);
+}
+
+a:active {
+  color: var(--color-alert);
+}
+
+:focus-visible {
+  outline: var(--line-focus) solid var(--color-link);
+  outline-offset: var(--line-focus);
+}
+
+/* Латинські назви та позначення зір: курсив, як у друкованих атласах */
+i[lang="la"] {
+  font-family: var(--font-latin);
+  font-size: 1.08em;
+}
+
+/* ===== 5. Контейнер і секції ===== */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--size-page) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.main {
+  flex: 1;
+}
+
+.section {
+  padding-block: var(--space-2xl);
+}
+
+.section--tint {
+  background-color: var(--color-tint);
+}
+
+.section--flow {
+  padding-top: 0;
+}
+
+.section__head {
+  display: grid;
+  gap: var(--space-s);
+  max-width: var(--size-text);
+  margin-bottom: var(--space-l);
+}
+
+.section__title {
+  font-size: var(--text-2xl);
+}
+
+.section__more {
+  margin-top: var(--space-l);
+}
+
+.page-head {
+  display: grid;
+  gap: var(--space-m);
+  max-width: 48rem;
+  padding-block: var(--space-xl) var(--space-l);
+}
+
+.page-head__title {
+  font-size: var(--text-3xl);
+  font-variation-settings: "SHRP" 100;
+}
+
+.page-head__lead {
+  max-width: var(--size-text);
+  font-size: var(--text-l);
+}
+
+.prose {
+  display: grid;
+  gap: var(--space-s);
+  max-width: var(--size-text);
+}
+
+/* ===== 6. Кнопки й посилання ===== */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-touch);
+  padding: var(--space-xs) var(--space-m);
+  border: var(--line-thick) solid var(--color-accent);
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-tight);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--time-fast), border-color var(--time-fast), transform var(--time-fast);
+}
+
+.button:hover {
+  border-color: var(--color-accent-strong);
+  background-color: var(--color-accent-strong);
+  color: var(--color-on-accent);
+}
+
+.button:active {
+  color: var(--color-on-accent);
+  transform: scale(0.97);
+}
+
+/* ===== 7. Шапка, меню, перемикач теми ===== */
+
+.skip-link {
+  position: absolute;
+  z-index: 3;
+  top: var(--space-2xs);
+  left: var(--space-2xs);
+  padding: var(--space-xs) var(--space-m);
+  border-radius: var(--radius-s);
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  transform: translateY(-200%);
+  transition: transform var(--time-fast);
+}
+
+.skip-link:hover {
+  color: var(--color-bg);
+  text-decoration: none;
+}
+
+.skip-link:active {
+  color: var(--color-tint);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+.header {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  border-bottom: var(--line-thin) solid var(--color-line);
+  background-color: var(--color-bg);
+  transition: background-color var(--time-slow);
+}
+
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-m);
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4rem;
+  padding-block: var(--space-2xs);
+}
+
+.logo {
+  display: inline-flex;
+  gap: var(--space-xs);
+  align-items: center;
+  min-height: var(--size-touch);
+  color: var(--color-text);
+  font-size: var(--text-l);
+  font-weight: var(--weight-strong);
+  font-variation-settings: "SHRP" 100;
+  line-height: var(--leading-tight);
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--color-link);
+}
+
+.logo:active {
+  color: var(--color-alert);
+}
+
+.logo__mark {
+  display: none;
+  flex: none;
+  width: 2.5rem;
+  height: 1.25rem;
+  fill: currentcolor;
+}
+
+@media (min-width: 20em) {
+  .logo__mark {
+    display: block;
+  }
+}
+
+.menu-button {
+  min-height: var(--size-touch);
+  padding: var(--space-2xs) var(--space-m);
+  border: var(--line-thick) solid var(--color-control);
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  cursor: pointer;
+  transition: border-color var(--time-fast), background-color var(--time-fast);
+}
+
+.menu-button:hover {
+  border-color: var(--color-link);
+  background-color: var(--color-tint);
+}
+
+.menu-button:active {
+  background-color: var(--color-line);
+}
+
+/* На телефоні меню відкриває popover: Esc і клік поза меню закривають його без JS */
+.menu {
+  position: fixed;
+  inset: 4.5rem var(--gutter) auto;
+  width: auto;
+  max-height: calc(100dvh - 5.5rem);
+  padding: var(--space-m);
+  overflow-y: auto;
+  border: var(--line-thin) solid var(--color-line);
+  border-radius: var(--radius-m);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-panel);
+  color: var(--color-text);
+}
+
+.menu::backdrop {
+  background-color: var(--color-photo-shade);
+}
+
+.menu:popover-open {
+  display: grid;
+  gap: var(--space-m);
+}
+
+.nav__list {
+  display: grid;
+}
+
+.nav__link {
+  display: flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  padding-inline: var(--space-2xs);
+  border-radius: var(--radius-s);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.nav__link:hover {
+  background-color: var(--color-tint);
+  color: var(--color-link);
+}
+
+.nav__link:active {
+  color: var(--color-alert);
+}
+
+.nav__link[aria-current="page"] {
+  font-weight: var(--weight-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 0.2em;
+  text-underline-offset: 0.4em;
+}
+
+.theme {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs);
+}
+
+.theme__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding-inline: var(--space-xs);
+  border: var(--line-thin) solid transparent;
+  border-radius: var(--radius-full);
+  color: var(--color-muted);
+  font-size: var(--text-s);
+  cursor: pointer;
+  transition: background-color var(--time-fast), color var(--time-fast);
+}
+
+.theme__option:hover {
+  background-color: var(--color-tint);
+  color: var(--color-text);
+}
+
+.theme__option:active {
+  background-color: var(--color-line);
+}
+
+.theme__option:has(:checked) {
+  border-color: var(--color-control);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.theme__option:has(:focus-visible) {
+  outline: var(--line-focus) solid var(--color-link);
+  outline-offset: var(--line-thin);
+}
+
+.theme__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+@media (min-width: 72em) {
+  .menu-button {
+    display: none;
+  }
+
+  .menu,
+  .menu:popover-open {
+    position: static;
+    display: flex;
+    flex: 1;
+    gap: var(--space-m);
+    align-items: center;
+    justify-content: space-between;
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs);
+  }
+
+  .nav__link {
+    padding-inline: var(--space-xs);
+  }
+}
+
+/* ===== 8. Hero і карта неба (модуль C) ===== */
+
+.hero {
+  padding-block: var(--space-l) var(--space-2xl);
+  overflow-x: clip;
+}
+
+.hero__grid {
+  display: grid;
+  gap: var(--space-l);
+}
+
+.hero__title {
+  font-size: var(--text-3xl);
+  font-variation-settings: "SHRP" 100;
+}
+
+.hero__text {
+  display: grid;
+  gap: var(--space-m);
+  justify-items: start;
+}
+
+.hero__place {
+  display: grid;
+  gap: var(--space-m);
+  align-content: start;
+}
+
+.hero__lead {
+  max-width: 34rem;
+  font-size: var(--text-l);
+}
+
+.place {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.place__legend {
+  margin-bottom: var(--space-xs);
+  font-weight: var(--weight-strong);
+}
+
+.place__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  padding: var(--space-2xs) var(--space-m);
+  border: var(--line-thick) solid var(--color-control);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  line-height: var(--leading-tight);
+  cursor: pointer;
+  transition: background-color var(--time-fast), border-color var(--time-fast), color var(--time-fast);
+}
+
+.pill:hover {
+  border-color: var(--color-link);
+}
+
+.pill:active {
+  background-color: var(--color-tint);
+}
+
+.pill:has(:checked) {
+  border-color: var(--color-text);
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.pill:has(:focus-visible) {
+  outline: var(--line-focus) solid var(--color-link);
+  outline-offset: var(--line-focus);
+}
+
+.pill__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Усі три відповіді вже є в HTML, :has() показує ту, що відповідає вибору */
+.place__answer {
+  display: none;
+  max-width: 34rem;
+}
+
+.place__count {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-strong);
+}
+
+.hero:has(.pill__input--city:checked) .place__answer--city,
+.hero:has(.pill__input--suburb:checked) .place__answer--suburb,
+.hero:has(.pill__input--field:checked) .place__answer--field {
+  display: block;
+}
+
+.sky {
+  display: grid;
+  gap: var(--space-m);
+  justify-self: center;
+  width: min(100%, 46rem);
+}
+
+.sky__disc {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--color-chart);
+  box-shadow: var(--shadow-disc);
+}
+
+.sky__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  filter: var(--filter-chart);
+  transition: opacity var(--time-slow);
+}
+
+/* Єдина анімація сторінки: очі звикають до темряви, слабкі зорі проступають останніми */
+@keyframes adapt {
+  from {
+    opacity: 0;
+  }
+}
+
+.sky__layer--medium {
+  animation: adapt var(--time-adapt) ease-in backwards;
+}
+
+.sky__layer--faint,
+.sky__layer--milky {
+  animation: adapt calc(var(--time-adapt) * 1.6) ease-in backwards;
+}
+
+/* З центру міста лишаються тільки яскраві зорі, з передмістя ще й середні */
+.hero:has(.pill__input--city:checked) :is(.sky__layer--medium, .sky__layer--faint, .sky__layer--milky),
+.hero:has(.pill__input--suburb:checked) :is(.sky__layer--faint, .sky__layer--milky) {
+  opacity: 0;
+  animation: none;
+}
+
+/* У місті лінії майже губляться: без слабких зір фігури складно вгадати */
+.hero:has(.pill__input--city:checked) .sky__layer--lines {
+  opacity: 0.2;
+}
+
+.sky__label {
+  position: absolute;
+  color: var(--color-text);
+  font-size: 0.8125rem;
+  line-height: 1;
+  text-shadow: 0 0 0.25em var(--color-chart), 0 0 0.25em var(--color-chart), 0 0 0.25em var(--color-chart);
+}
+
+.sky__label--north {
+  top: 1.2%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.sky__label--south {
+  bottom: 1.2%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.sky__label--east {
+  top: 50%;
+  left: 1.6%;
+  transform: translateY(-50%);
+}
+
+.sky__label--west {
+  top: 50%;
+  right: 1.6%;
+  transform: translateY(-50%);
+}
+
+.sky__label--polaris {
+  top: 30.4%;
+  left: 51.5%;
+}
+
+.sky__label--capella {
+  top: 47.4%;
+  left: 42.6%;
+}
+
+.sky__label--sirius {
+  top: 78.6%;
+  left: 19.4%;
+}
+
+.sky__label--vega {
+  top: 18.2%;
+  left: 71.8%;
+}
+
+.sky__label--saturn {
+  top: 68.7%;
+  left: 71.5%;
+}
+
+/* Планета: жовтий кружок просто біля підпису */
+.sky__planet {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.35em;
+  border: var(--line-thin) solid var(--color-text);
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  transform: translateX(-50%);
+}
+
+.sky__caption {
+  max-width: 34rem;
+  margin-inline: auto;
+  color: var(--color-muted);
+  font-size: var(--text-s);
+  text-align: center;
+}
+
+@media (min-width: 62em) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto 1fr;
+    gap: var(--space-l) var(--space-xl);
+  }
+
+  .hero__text {
+    align-content: end;
+    padding-top: var(--space-m);
+  }
+
+  .sky {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: center;
+    margin-right: calc(-1 * var(--space-l));
+  }
+}
+
+/* ===== 9. Шкала величин ===== */
+
+.scale {
+  display: grid;
+  border: var(--line-thin) solid var(--color-line);
+  border-radius: var(--radius-m);
+  background-color: var(--color-chart);
+}
+
+.scale__item {
+  display: grid;
+  grid-template-columns: min(3rem, 15vw) 1fr;
+  gap: var(--space-3xs) var(--space-s);
+  align-items: center;
+  padding: var(--space-s) var(--space-m);
+}
+
+.scale__item + .scale__item {
+  border-top: var(--line-thin) solid var(--color-line);
+}
+
+.scale__dot {
+  justify-self: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background-color: var(--color-text);
+}
+
+.scale__dot--2 {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.scale__dot--3 {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.scale__dot--4 {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.scale__dot--5 {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+.scale__dot--6 {
+  width: 0.25rem;
+  height: 0.25rem;
+}
+
+.scale__name {
+  font-weight: var(--weight-strong);
+}
+
+.scale__note {
+  grid-column: 2;
+  color: var(--color-muted);
+  font-size: var(--text-s);
+}
+
+@media (min-width: 62em) {
+  .scale {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .scale__item {
+    grid-template-rows: 3rem auto 1fr;
+    grid-template-columns: 1fr;
+    align-items: start;
+    padding-block: var(--space-m);
+  }
+
+  .scale__item + .scale__item {
+    border-top: 0;
+    border-left: var(--line-thin) solid var(--color-line);
+  }
+
+  .scale__dot {
+    place-self: center start;
+  }
+
+  .scale__note {
+    grid-column: 1;
+  }
+}
+
+/* ===== 10. Виїзди ===== */
+
+.trips {
+  display: grid;
+}
+
+.trips__item {
+  display: grid;
+  gap: var(--space-2xs) var(--space-l);
+  padding-block: var(--space-m);
+  border-top: var(--line-thin) solid var(--color-control);
+}
+
+.trips__date {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-tight);
+}
+
+.trips__link {
+  justify-self: start;
+}
+
+@media (min-width: 48em) {
+  .trips__item {
+    grid-template-columns: 11rem 1fr auto;
+    align-items: baseline;
+  }
+}
+
+/* ===== 11. Картки сузір'їв ===== */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: var(--space-l) var(--space-m);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.card__map {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: var(--filter-chart);
+}
+
+/* Рамка окремо від картинки, щоб фільтр теми не змінював її колір */
+.card__plate {
+  overflow: hidden;
+  border: var(--line-thin) solid var(--color-line);
+  border-radius: var(--radius-m);
+  background-color: var(--color-chart);
+  transition: border-color var(--time-fast);
+}
+
+.card__title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2xs);
+  align-items: baseline;
+  margin-top: var(--space-2xs);
+  font-size: var(--text-xl);
+}
+
+.card__latin {
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.card__facts {
+  display: grid;
+  gap: var(--space-3xs);
+  margin-top: auto;
+  padding-top: var(--space-xs);
+  border-top: var(--line-thin) solid var(--color-line);
+  font-size: var(--text-s);
+}
+
+.card__fact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2xs);
+}
+
+.card__fact dt {
+  color: var(--color-muted);
+}
+
+.card__fact dd {
+  font-weight: 500;
+}
+
+/* :has(): картка, що веде на окрему сторінку, виглядає і поводиться як посилання */
+.card:has(.card__link) .card__plate {
+  border-width: var(--line-thick);
+  border-color: var(--color-control);
+}
+
+.card:has(.card__link:hover) .card__plate {
+  border-color: var(--color-link);
+}
+
+.card:has(.card__link:focus-visible) {
+  outline: var(--line-focus) solid var(--color-link);
+  outline-offset: var(--space-2xs);
+  border-radius: var(--radius-m);
+}
+
+.card__link:focus-visible {
+  outline: 0;
+}
+
+.card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* ===== 12. Фільтр каталогу (модуль C) ===== */
+
+.filter {
+  margin-bottom: var(--space-l);
+}
+
+.filter__legend {
+  margin-bottom: var(--space-xs);
+  font-weight: var(--weight-strong);
+}
+
+.filter__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+.season {
+  display: none;
+  max-width: var(--size-text);
+  margin-bottom: var(--space-l);
+}
+
+.catalog:has(.pill__input--all:checked) .season--all,
+.catalog:has(.pill__input--winter:checked) .season--winter,
+.catalog:has(.pill__input--spring:checked) .season--spring,
+.catalog:has(.pill__input--summer:checked) .season--summer,
+.catalog:has(.pill__input--autumn:checked) .season--autumn {
+  display: block;
+}
+
+.catalog:has(.pill__input--winter:checked) .card:not(.card--winter),
+.catalog:has(.pill__input--spring:checked) .card:not(.card--spring),
+.catalog:has(.pill__input--summer:checked) .card:not(.card--summer),
+.catalog:has(.pill__input--autumn:checked) .card:not(.card--autumn) {
+  display: none;
+}
+
+.legend {
+  display: grid;
+  gap: var(--space-m);
+}
+
+.legend__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-m);
+}
+
+.legend__item {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: var(--space-s);
+  align-items: center;
+}
+
+.legend__sign {
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-s);
+  background-color: var(--color-chart);
+}
+
+.legend__sign img {
+  filter: var(--filter-chart);
+}
+
+/* ===== 13. Цитата ===== */
+
+.poem {
+  display: grid;
+  gap: var(--space-l);
+  align-items: end;
+}
+
+.poem__quote {
+  font-size: var(--text-2xl);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.poem__source {
+  margin-top: var(--space-s);
+  color: var(--color-muted);
+}
+
+.poem__note {
+  max-width: 26rem;
+  padding-left: var(--space-m);
+  border-left: var(--line-thick) solid var(--color-accent);
+}
+
+@media (min-width: 62em) {
+  .poem {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+/* ===== 14. Банер із панорамою ===== */
+
+.banner {
+  position: relative;
+  display: grid;
+  align-items: start;
+  min-height: 32rem;
+  overflow: hidden;
+  color: var(--color-on-photo);
+}
+
+.banner__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 45% 100%;
+  filter: var(--filter-photo);
+}
+
+.banner__body {
+  position: relative;
+  padding-block: var(--space-xl) 14rem;
+}
+
+.banner__text {
+  display: grid;
+  gap: var(--space-s);
+  justify-items: start;
+  max-width: 30rem;
+  padding: var(--space-m);
+  border-radius: var(--radius-m);
+  background-color: var(--color-photo-shade);
+}
+
+.banner__title {
+  font-size: var(--text-2xl);
+}
+
+/* ===== 15. Сторінка сузір'я (модуль C) ===== */
+
+.crumbs {
+  padding-top: var(--space-m);
+  font-size: var(--text-s);
+}
+
+.crumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+.crumbs__item + .crumbs__item::before {
+  content: "/";
+  margin-right: var(--space-2xs);
+  color: var(--color-muted);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-m);
+}
+
+.facts__item {
+  padding-top: var(--space-xs);
+  border-top: var(--line-thick) solid var(--color-control);
+}
+
+.facts__item dt {
+  color: var(--color-muted);
+  font-size: var(--text-s);
+}
+
+.facts__item dd {
+  font-size: var(--text-l);
+  font-weight: var(--weight-strong);
+  line-height: 1.3;
+}
+
+.explorer {
+  display: grid;
+  gap: var(--space-l);
+}
+
+.star-map {
+  position: relative;
+  max-width: 34rem;
+  overflow: hidden;
+  border: var(--line-thin) solid var(--color-line);
+  border-radius: var(--radius-m);
+  background-color: var(--color-chart);
+}
+
+.star-map__image {
+  width: 100%;
+  filter: var(--filter-chart);
+}
+
+.star-map__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.star-map__name {
+  fill: var(--color-muted);
+  stroke: var(--color-chart);
+  stroke-width: 7;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  transition: fill var(--time-fast);
+}
+
+.star-map__ring {
+  fill: none;
+  stroke: var(--color-alert);
+  stroke-width: 3;
+  opacity: 0;
+  transform: scale(1.8);
+  transform-origin: center;
+  transform-box: fill-box;
+  transition: opacity var(--time-fast), transform var(--time-slow);
+}
+
+/* :has(): вибір у таблиці обводить цю саму зорю на карті */
+.explorer:has(.star-table__input--betelgeuse:checked) .star-map__star--betelgeuse .star-map__ring,
+.explorer:has(.star-table__input--bellatrix:checked) .star-map__star--bellatrix .star-map__ring,
+.explorer:has(.star-table__input--mintaka:checked) .star-map__star--mintaka .star-map__ring,
+.explorer:has(.star-table__input--alnilam:checked) .star-map__star--alnilam .star-map__ring,
+.explorer:has(.star-table__input--alnitak:checked) .star-map__star--alnitak .star-map__ring,
+.explorer:has(.star-table__input--rigel:checked) .star-map__star--rigel .star-map__ring,
+.explorer:has(.star-table__input--saiph:checked) .star-map__star--saiph .star-map__ring {
+  opacity: 1;
+  transform: none;
+}
+
+.explorer:has(.star-table__input--betelgeuse:checked) .star-map__star--betelgeuse .star-map__name,
+.explorer:has(.star-table__input--bellatrix:checked) .star-map__star--bellatrix .star-map__name,
+.explorer:has(.star-table__input--mintaka:checked) .star-map__star--mintaka .star-map__name,
+.explorer:has(.star-table__input--alnilam:checked) .star-map__star--alnilam .star-map__name,
+.explorer:has(.star-table__input--alnitak:checked) .star-map__star--alnitak .star-map__name,
+.explorer:has(.star-table__input--rigel:checked) .star-map__star--rigel .star-map__name,
+.explorer:has(.star-table__input--saiph:checked) .star-map__star--saiph .star-map__name {
+  fill: var(--color-text);
+  font-weight: var(--weight-strong);
+}
+
+.explorer__side {
+  display: grid;
+  gap: var(--space-m);
+  align-content: start;
+  min-width: 0;
+}
+
+/* Розповіді про сім зір лежать в одній клітинці сітки: висота блока не стрибає */
+.stories {
+  display: grid;
+  padding: var(--space-m);
+  border-radius: var(--radius-m);
+  background-color: var(--color-tint);
+}
+
+.stories__item {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.explorer:has(.star-table__input--betelgeuse:checked) .stories__item--betelgeuse,
+.explorer:has(.star-table__input--bellatrix:checked) .stories__item--bellatrix,
+.explorer:has(.star-table__input--mintaka:checked) .stories__item--mintaka,
+.explorer:has(.star-table__input--alnilam:checked) .stories__item--alnilam,
+.explorer:has(.star-table__input--alnitak:checked) .stories__item--alnitak,
+.explorer:has(.star-table__input--rigel:checked) .stories__item--rigel,
+.explorer:has(.star-table__input--saiph:checked) .stories__item--saiph {
+  visibility: visible;
+}
+
+@media (min-width: 62em) {
+  .explorer {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+}
+
+.gallery {
+  display: grid;
+  gap: var(--space-l) var(--space-m);
+}
+
+.gallery__item {
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+}
+
+.gallery__image {
+  width: 100%;
+  filter: var(--filter-chart);
+}
+
+.gallery__caption {
+  font-size: var(--text-s);
+}
+
+@media (min-width: 48em) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gallery__item--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ===== 16. Таблиці ===== */
+
+/* Дуже великий шрифт не ламає сторінку: гортається сама таблиця */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  overflow-wrap: normal;
+  text-align: left;
+}
+
+.table__caption {
+  margin-bottom: var(--space-s);
+  color: var(--color-muted);
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: var(--space-xs) var(--space-xs) var(--space-xs) 0;
+  border-bottom: var(--line-thin) solid var(--color-line);
+  vertical-align: baseline;
+}
+
+.table__head {
+  color: var(--color-muted);
+  font-size: var(--text-s);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.table__row {
+  transition: background-color var(--time-fast);
+}
+
+.table__row:target {
+  background-color: var(--color-surface);
+}
+
+.table__row--pause {
+  color: var(--color-muted);
+}
+
+.star-table {
+  font-size: var(--text-s);
+}
+
+.star-table th,
+.star-table td {
+  padding-right: var(--space-2xs);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.star-table tbody th {
+  font-weight: 500;
+}
+
+.star-table tbody tr:hover,
+.star-table tbody tr:has(:checked) {
+  background-color: var(--color-surface);
+}
+
+.star-table__label {
+  display: inline-flex;
+  gap: var(--space-2xs);
+  align-items: center;
+  min-height: 2rem;
+  cursor: pointer;
+}
+
+.star-table__input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--color-link);
+  cursor: pointer;
+}
+
+.star-table__input:hover {
+  accent-color: var(--color-text);
+}
+
+.star-table__input:active {
+  accent-color: var(--color-alert);
+}
+
+/* ===== 17. Про клуб: кроки, запитання ===== */
+
+.split {
+  display: grid;
+  gap: var(--space-l);
+}
+
+.split__media {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.split__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-m);
+  object-fit: cover;
+  filter: var(--filter-photo);
+}
+
+.split__caption {
+  color: var(--color-muted);
+  font-size: var(--text-s);
+}
+
+@media (min-width: 62em) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-xl);
+    align-items: center;
+  }
+}
+
+.steps {
+  display: grid;
+  max-width: 52rem;
+}
+
+.steps__item {
+  display: grid;
+  gap: var(--space-3xs) var(--space-l);
+  padding: 0 0 var(--space-l) var(--space-l);
+  border-left: var(--line-thick) solid var(--color-control);
+}
+
+.steps__item:last-child {
+  padding-bottom: 0;
+}
+
+.steps__time {
+  position: relative;
+  font-weight: var(--weight-strong);
+}
+
+/* Точка на лінії часу */
+.steps__time::before {
+  content: "";
+  position: absolute;
+  top: 0.35em;
+  left: calc(-1 * var(--space-l) - 0.5rem);
+  width: 0.9rem;
+  height: 0.9rem;
+  border: var(--line-thick) solid var(--color-text);
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+@media (min-width: 48em) {
+  .steps__item {
+    grid-template-columns: 9rem 1fr;
+  }
+}
+
+.faq {
+  display: grid;
+  max-width: 52rem;
+}
+
+.faq__item {
+  border-top: var(--line-thin) solid var(--color-control);
+}
+
+.faq__item:last-child {
+  border-bottom: var(--line-thin) solid var(--color-control);
+}
+
+.faq__question {
+  padding: var(--space-s) var(--space-2xs);
+  font-size: var(--text-l);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--time-fast), color var(--time-fast);
+}
+
+.faq__question:hover {
+  background-color: var(--color-tint);
+}
+
+.faq__question:active {
+  color: var(--color-alert);
+}
+
+.faq__answer {
+  max-width: var(--size-text);
+  padding: 0 var(--space-2xs) var(--space-m);
+}
+
+/* ===== 18. Форма (модуль C) ===== */
+
+.booking {
+  display: grid;
+  gap: var(--space-xl);
+  padding-bottom: var(--space-2xl);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-xl);
+  min-width: 0;
+}
+
+.form__group {
+  display: grid;
+  gap: var(--space-m);
+}
+
+.form__legend {
+  margin-bottom: var(--space-m);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-strong);
+}
+
+/* :has(): група з помилкою сама показує, де саме помилка */
+.form__group:has(:user-invalid) .form__legend {
+  color: var(--color-alert);
+}
+
+.form__group:has(:user-invalid) .form__legend::after {
+  content: ": перевірте поля";
+}
+
+.form__row {
+  display: grid;
+  gap: var(--space-m);
+}
+
+.choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 var(--space-s);
+  align-content: start;
+  align-items: baseline;
+  padding: var(--space-s);
+  border: var(--line-thick) solid var(--color-line);
+  border-radius: var(--radius-m);
+  background-color: var(--color-surface);
+  cursor: pointer;
+  transition: border-color var(--time-fast), background-color var(--time-fast);
+}
+
+.choice:hover {
+  border-color: var(--color-link);
+}
+
+.choice:active {
+  background-color: var(--color-tint);
+}
+
+.choice:has(:checked) {
+  border-color: var(--color-link);
+  background-color: var(--color-tint);
+}
+
+.choice:has(:focus-visible) {
+  outline: var(--line-focus) solid var(--color-link);
+  outline-offset: var(--line-focus);
+}
+
+.choice__input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--color-link);
+  transform: translateY(0.2rem);
+  cursor: pointer;
+}
+
+.choice__input:focus-visible {
+  outline: 0;
+}
+
+.choice__title {
+  font-weight: var(--weight-strong);
+}
+
+.choice__note {
+  grid-column: 2;
+  color: var(--color-muted);
+  font-size: var(--text-s);
+}
+
+.choice--plain {
+  padding: var(--space-2xs) 0;
+  border: 0;
+  background-color: transparent;
+}
+
+.choice--plain:has(:checked) {
+  background-color: transparent;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-3xs);
+  align-content: start;
+}
+
+.field__label {
+  font-weight: 500;
+}
+
+.field__control {
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--space-2xs) var(--space-s);
+  border: var(--line-thick) solid var(--color-control);
+  border-radius: var(--radius-s);
+  background-color: var(--color-surface);
+  transition: border-color var(--time-fast), background-color var(--time-fast);
+}
+
+.field__control:hover {
+  border-color: var(--color-link);
+}
+
+.field__control:active {
+  background-color: var(--color-bg);
+}
+
+.field__control:user-invalid {
+  border-color: var(--color-alert);
+}
+
+.field__control--area {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.field__control--short {
+  max-width: 8rem;
+}
+
+.field__hint {
+  color: var(--color-muted);
+  font-size: var(--text-s);
+}
+
+.field__error {
+  display: none;
+  color: var(--color-alert);
+  font-size: var(--text-s);
+  font-weight: 500;
+}
+
+.field:has(:user-invalid) .field__error {
+  display: block;
+}
+
+/* :has(): додаткові запитання з'являються лише тоді, коли вони потрібні */
+.form__extra {
+  display: none;
+  padding-left: var(--space-m);
+  border-left: var(--line-thick) solid var(--color-accent);
+}
+
+.form:has(.choice__input--kids:checked) .form__extra--kids,
+.form:has(.choice__input--car:checked) .form__extra--car {
+  display: grid;
+}
+
+/* :has(): підсумок під формою знає, чи все заповнено */
+.form__status--ready {
+  display: none;
+}
+
+.form:not(:has(:invalid)) .form__status--ready {
+  display: block;
+}
+
+.form:not(:has(:invalid)) .form__status--wait {
+  display: none;
+}
+
+.form__submit {
+  display: grid;
+  gap: var(--space-s);
+  justify-items: start;
+}
+
+.note {
+  display: grid;
+  gap: var(--space-m);
+  align-content: start;
+}
+
+.note__title {
+  font-size: var(--text-xl);
+}
+
+.note__list {
+  list-style: disc;
+  display: grid;
+  gap: var(--space-2xs);
+  padding-left: 1.2em;
+}
+
+.contact {
+  font-style: normal;
+}
+
+@media (min-width: 40em) {
+  .form__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 62em) {
+  .booking {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .booking__aside {
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+  }
+}
+
+/* ===== 19. Прості сторінки: 404, підтвердження ===== */
+
+.message {
+  display: grid;
+  gap: var(--space-l);
+  align-items: center;
+  padding-block: var(--space-2xl);
+}
+
+.message__map {
+  width: min(100%, 26rem);
+  border-radius: 50%;
+  background-color: var(--color-chart);
+  box-shadow: var(--shadow-disc);
+}
+
+.message__image {
+  width: 100%;
+  padding: var(--space-m);
+  border-radius: 50%;
+  filter: var(--filter-chart);
+}
+
+@media (min-width: 48em) {
+  .message {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+/* ===== 20. Підвал ===== */
+
+.footer {
+  border-top: var(--line-thin) solid var(--color-line);
+  padding-block: var(--space-xl);
+  font-size: var(--text-s);
+}
+
+.footer__inner {
+  display: grid;
+  gap: var(--space-l);
+}
+
+.footer__list {
+  display: grid;
+}
+
+.footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+}
+
+.footer__title {
+  font-size: var(--text-l);
+}
+
+.footer__legal {
+  max-width: var(--size-text);
+  color: var(--color-muted);
+}
+
+@media (min-width: 48em) {
+  .footer__inner {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+/* ===== 21. Утиліти ===== */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ===== 22. Менше руху ===== */
+
+/* Увесь рух на сайті бере час із токенів, тому досить обнулити їх.
+   Правило "* { transition: none }" програло б класам за специфічністю. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --time-fast: 0ms;
+    --time-slow: 0ms;
+    --time-adapt: 0ms;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sky__layer {
+    animation: none;
+  }
+}

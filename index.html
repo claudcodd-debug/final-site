@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Шоста величина: клуб спостережень зоряного неба</title>
+    <meta name="description" content="Клуб «Шоста величина» вивозить охочих за місто дивитися на сузір'я без телескопа. Перевірте, скільки зір видно з міста, а скільки з темного поля.">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@300..700,0..100&amp;family=STIX+Two+Text:ital@1&amp;display=swap">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Перейти до вмісту</a>
+
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="index.html">
+          <svg class="logo__mark" viewBox="0 0 48 24" aria-hidden="true">
+            <circle cx="8" cy="12" r="7" />
+            <circle cx="20.5" cy="12" r="3.5" />
+            <circle cx="29" cy="12" r="2.5" />
+            <circle cx="36" cy="12" r="1.75" />
+            <circle cx="41.5" cy="12" r="1.25" />
+            <circle cx="46" cy="12" r="0.75" />
+          </svg>
+          Шоста величина
+        </a>
+
+        <button class="menu-button" type="button" popovertarget="site-menu">Меню</button>
+
+        <div class="menu" id="site-menu" popover>
+          <nav class="nav" aria-label="Головне меню">
+            <ul class="nav__list">
+              <li><a class="nav__link" href="index.html" aria-current="page">Головна</a></li>
+              <li><a class="nav__link" href="catalog.html">Сузір'я</a></li>
+              <li><a class="nav__link" href="item.html">Оріон</a></li>
+              <li><a class="nav__link" href="about.html">Про клуб</a></li>
+              <li><a class="nav__link" href="contact.html">Записатися</a></li>
+            </ul>
+          </nav>
+
+          <fieldset class="theme">
+            <legend class="visually-hidden">Тема сайту</legend>
+            <label class="theme__option">
+              <input class="theme__input theme__input--auto" type="radio" name="theme" value="auto" checked>
+              Авто
+            </label>
+            <label class="theme__option">
+              <input class="theme__input theme__input--light" type="radio" name="theme" value="light">
+              День
+            </label>
+            <label class="theme__option">
+              <input class="theme__input theme__input--dark" type="radio" name="theme" value="dark">
+              Ніч
+            </label>
+            <label class="theme__option">
+              <input class="theme__input theme__input--red" type="radio" name="theme" value="red">
+              Червона
+            </label>
+          </fieldset>
+        </div>
+      </div>
+    </header>
+
+    <main class="main" id="content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero__grid">
+          <div class="hero__text">
+            <h1 class="hero__title" id="hero-title">Небо, яке видно без телескопа</h1>
+            <p class="hero__lead">
+              Шоста величина: так астрономи позначають найслабші зорі, які ще бачить око. Майже
+              щомісяця ми вивозимо всіх охочих туди, де їх справді видно.
+            </p>
+            <a class="button" href="contact.html">Записатися на виїзд</a>
+          </div>
+
+          <figure class="sky">
+            <div class="sky__disc">
+              <img class="sky__layer sky__layer--milky" src="img/sky-milky-way.svg" alt="" width="1000" height="1000">
+              <img class="sky__layer sky__layer--lines" src="img/sky-lines.svg" alt="" width="1000" height="1000">
+              <img class="sky__layer sky__layer--faint" src="img/sky-stars-faint.svg" alt="" width="1000" height="1000">
+              <img class="sky__layer sky__layer--medium" src="img/sky-stars-medium.svg" alt="" width="1000" height="1000">
+              <img class="sky__layer" src="img/sky-stars-bright.svg" alt="Кругла карта всього неба: сузір'я, з'єднані лініями, і смуга Чумацького Шляху" width="1000" height="1000">
+              <span class="sky__label sky__label--north">Пн</span>
+              <span class="sky__label sky__label--east">Сх</span>
+              <span class="sky__label sky__label--south">Пд</span>
+              <span class="sky__label sky__label--west">Зх</span>
+              <span class="sky__label sky__label--polaris">Полярна</span>
+              <span class="sky__label sky__label--capella">Капелла</span>
+              <span class="sky__label sky__label--sirius">Сіріус</span>
+              <span class="sky__label sky__label--vega">Вега</span>
+              <span class="sky__label sky__label--saturn"><span class="sky__planet"></span>Сатурн</span>
+            </div>
+            <figcaption class="sky__caption">
+              Небо над Києвом <time datetime="2027-01-09T20:00">9 січня 2027 року о 20:00</time>. Схід
+              ліворуч, бо таку карту тримають над головою.
+            </figcaption>
+          </figure>
+
+          <div class="hero__place">
+            <fieldset class="place">
+              <legend class="place__legend">Звідки дивитеся на небо?</legend>
+              <div class="place__options">
+                <label class="pill">
+                  <input class="pill__input pill__input--city" type="radio" name="place" value="city">
+                  Центр міста
+                </label>
+                <label class="pill">
+                  <input class="pill__input pill__input--suburb" type="radio" name="place" value="suburb">
+                  Передмістя
+                </label>
+                <label class="pill">
+                  <input class="pill__input pill__input--field" type="radio" name="place" value="field" checked>
+                  Темне поле
+                </label>
+              </div>
+            </fieldset>
+
+            <div aria-live="polite">
+              <div class="place__answer place__answer--city">
+                <p class="place__count">Видно 74 зорі</p>
+                <p>Ліхтарі ховають усе, що слабше за третю величину. Чумацького Шляху немає.</p>
+              </div>
+              <div class="place__answer place__answer--suburb">
+                <p class="place__count">Видно 430 зір</p>
+                <p>Око дістає приблизно до величини 4,5: проступають обриси більшості сузір'їв.</p>
+              </div>
+              <div class="place__answer place__answer--field">
+                <p class="place__count">Видно 2493 зорі</p>
+                <p>Око дістає до шостої величини, а через усе небо тягнеться Чумацький Шлях.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tint" aria-labelledby="scale-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title" id="scale-title">Шість величин</h2>
+            <p>
+              Що більше число, то слабша зоря. Перша величина рівно в сто разів яскравіша за шосту. Ось
+              кого можна побачити на кожному щаблі.
+            </p>
+          </div>
+          <ol class="scale">
+            <li class="scale__item">
+              <span class="scale__dot"></span>
+              <span class="scale__name">1. Альдебаран</span>
+              <span class="scale__note">0,87. Помітна навіть із центру міста.</span>
+            </li>
+            <li class="scale__item">
+              <span class="scale__dot scale__dot--2"></span>
+              <span class="scale__name">2. Полярна</span>
+              <span class="scale__note">1,97. Завжди показує північ.</span>
+            </li>
+            <li class="scale__item">
+              <span class="scale__dot scale__dot--3"></span>
+              <span class="scale__name">3. Мегрец</span>
+              <span class="scale__note">3,32. Найслабша із семи зір Ковша.</span>
+            </li>
+            <li class="scale__item">
+              <span class="scale__dot scale__dot--4"></span>
+              <span class="scale__name">4. Алькор</span>
+              <span class="scale__note">3,99. Сусідка Міцара, давня перевірка зору.</span>
+            </li>
+            <li class="scale__item">
+              <span class="scale__dot scale__dot--5"></span>
+              <span class="scale__name">5. Плейона</span>
+              <span class="scale__note">5,05. Одна з Плеяд, потрібне темне небо.</span>
+            </li>
+            <li class="scale__item">
+              <span class="scale__dot scale__dot--6"></span>
+              <span class="scale__name">6. Межа ока</span>
+              <span class="scale__note">Далі потрібен бінокль. Звідси й назва клубу.</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="trips-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title" id="trips-title">Найближчі виїзди</h2>
+            <p>Завжди субота біля молодика: цими ночами Місяць не засвічує небо.</p>
+          </div>
+          <ul class="trips">
+            <li class="trips__item">
+              <time class="trips__date" datetime="2027-01-09T18:30">9 січня</time>
+              <p><strong>Оріон і Телець</strong>: на полі з 18:30 до 21:30, повна темрява з 18:12.</p>
+              <a class="trips__link" href="contact.html">Записатися <span class="visually-hidden">на 9 січня</span></a>
+            </li>
+            <li class="trips__item">
+              <time class="trips__date" datetime="2027-02-06T19:00">6 лютого</time>
+              <p><strong>Близнюки</strong>: на полі з 19:00 до 22:00, повна темрява з 18:50.</p>
+              <a class="trips__link" href="contact.html">Записатися <span class="visually-hidden">на 6 лютого</span></a>
+            </li>
+            <li class="trips__item">
+              <time class="trips__date" datetime="2027-03-06T19:45">6 березня</time>
+              <p><strong>Лев</strong>: на полі з 19:45 до 22:45, повна темрява з 19:35.</p>
+              <a class="trips__link" href="contact.html">Записатися <span class="visually-hidden">на 6 березня</span></a>
+            </li>
+            <li class="trips__item">
+              <time class="trips__date" datetime="2027-04-10T21:45">10 квітня</time>
+              <p><strong>Велика Ведмедиця</strong>: на полі з 21:45 до 00:30, повна темрява з 21:42.</p>
+              <a class="trips__link" href="contact.html">Записатися <span class="visually-hidden">на 10 квітня</span></a>
+            </li>
+          </ul>
+          <p class="section__more"><a href="about.html#calendar">Календар на весь 2027 рік</a></p>
+        </div>
+      </section>
+
+      <section class="section section--tint" aria-labelledby="winter-title">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title" id="winter-title">Кого видно взимку</h2>
+            <p>Три сузір'я, які легко знайти в січні, щойно стемніє.</p>
+          </div>
+          <div class="cards">
+            <article class="card card--winter">
+              <div class="card__plate">
+                <img class="card__map" src="img/orion.svg" alt="Карта Оріона: чотирикутник із яскравих зір і три зорі Пояса посередині" width="480" height="360" loading="lazy">
+              </div>
+              <h3 class="card__title"><a class="card__link" href="item.html">Оріон</a> <i class="card__latin" lang="la">Orion</i></h3>
+              <p>Три зорі Пояса в один ряд, над ними червона Бетельгейзе, під ними блакитний Рігель. З нього починають усі.</p>
+              <dl class="card__facts">
+                <div class="card__fact">
+                  <dt>Найяскравіша:</dt>
+                  <dd>Рігель, 0,18</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Народна назва:</dt>
+                  <dd>Косарі</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Видно ввечері:</dt>
+                  <dd>грудень – березень</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Покажемо:</dt>
+                  <dd><time datetime="2027-01-09">9 січня</time></dd>
+                </div>
+              </dl>
+            </article>
+            <article class="card card--winter">
+              <div class="card__plate">
+                <img class="card__map" src="img/taurus.svg" alt="Карта Тельця: довгі роги, Альдебаран і купка Плеяд" width="480" height="360" loading="lazy">
+              </div>
+              <h3 class="card__title">Телець <i class="card__latin" lang="la">Taurus</i></h3>
+              <p>Червонуватий Альдебаран позначає око бика. Праворуч і вище сидить щільна купка Плеяд: порахуйте, скільки зір у ній бачите.</p>
+              <dl class="card__facts">
+                <div class="card__fact">
+                  <dt>Найяскравіша:</dt>
+                  <dd>Альдебаран, 0,87</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Народна назва:</dt>
+                  <dd>Стожари (це Плеяди)</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Видно ввечері:</dt>
+                  <dd>листопад – березень</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Покажемо:</dt>
+                  <dd><time datetime="2027-01-09">9 січня</time></dd>
+                </div>
+              </dl>
+            </article>
+            <article class="card card--winter">
+              <div class="card__plate">
+                <img class="card__map" src="img/gemini.svg" alt="Карта Близнюків: два паралельні ланцюжки зір, що починаються від Кастора й Поллукса" width="480" height="360" loading="lazy">
+              </div>
+              <h3 class="card__title">Близнюки <i class="card__latin" lang="la">Gemini</i></h3>
+              <p>Кастор і Поллукс стоять поруч, як голови двох братів. Поллукс яскравіший, хоча літера β дісталася саме йому.</p>
+              <dl class="card__facts">
+                <div class="card__fact">
+                  <dt>Найяскравіша:</dt>
+                  <dd>Поллукс, 1,16</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Видно ввечері:</dt>
+                  <dd>січень – квітень</dd>
+                </div>
+                <div class="card__fact">
+                  <dt>Покажемо:</dt>
+                  <dd><time datetime="2027-02-06">6 лютого</time></dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+          <p class="section__more"><a href="catalog.html">Усі дванадцять сузір'їв</a></p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="poem-title">
+        <h2 class="visually-hidden" id="poem-title">Зоря у Шевченка</h2>
+        <div class="container poem">
+          <blockquote>
+            <p class="poem__quote">
+              Зоре моя вечірняя,<br>
+              Зійди над горою,<br>
+              Поговорим тихесенько<br>
+              В неволі з тобою.
+            </p>
+            <footer class="poem__source">Тарас Шевченко, <cite>«Княжна»</cite></footer>
+          </blockquote>
+          <p class="poem__note">
+            Вечірня зоря насправді планета: це Венера, найяскравіше світило неба після Сонця й Місяця.
+            Планети рухаються, тож на друкованих картах їх немає. На нашій карті вгорі є Сатурн, бо вона
+            складена на один конкретний вечір.
+          </p>
+        </div>
+      </section>
+
+      <section class="banner" aria-labelledby="banner-title">
+        <picture>
+          <source type="image/avif" srcset="img/panorama-1000.avif 1000w, img/panorama-2000.avif 2000w" sizes="(min-width: 72em) 100vw, 150vw">
+          <source type="image/webp" srcset="img/panorama-1000.webp 1000w, img/panorama-2000.webp 2000w" sizes="(min-width: 72em) 100vw, 150vw">
+          <img class="banner__image" src="img/panorama-1000.webp" alt="Нічне поле: Оріон і Сіріус над лісом, праворуч світиться далеке місто" width="2000" height="900" loading="lazy">
+        </picture>
+        <div class="container banner__body">
+          <div class="banner__text">
+            <h2 class="banner__title" id="banner-title">9 січня дивимося на Оріон</h2>
+            <p>Приблизно так виглядатиме південь пізно ввечері. Жовта заграва праворуч: місто, від якого ми втекли.</p>
+            <a class="button" href="contact.html">Записатися на виїзд</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="prose">
+          <p class="footer__title">Шоста величина</p>
+          <p class="footer__legal">
+            Навчальний проєкт. Клуб і його виїзди вигадані, а зорі справжні: карти побудовано за
+            координатами зір із відкритих даних
+            <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a>.
+          </p>
+        </div>
+        <nav aria-label="Сторінки сайту">
+          <ul class="footer__list">
+            <li><a class="footer__link" href="catalog.html">Усі сузір'я</a></li>
+            <li><a class="footer__link" href="item.html">Оріон зблизька</a></li>
+            <li><a class="footer__link" href="about.html#calendar">Календар виїздів</a></li>
+            <li><a class="footer__link" href="contact.html">Запис на виїзд</a></li>
+          </ul>
+        </nav>
+        <address class="contact">
+          Київ<br>
+          <a class="footer__link" href="mailto:hello@shosta-velychyna.example">hello@shosta-velychyna.example</a>
+        </address>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Запис на виїзд | Шоста величина</title>
+    <meta name="description" content="Запишіться на найближчий виїзд клубу «Шоста величина»: оберіть дату, вкажіть, скільки вас, і дізнайтеся, що взяти із собою.">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@300..700,0..100&amp;family=STIX+Two+Text:ital@1&amp;display=swap">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Перейти до вмісту</a>
+
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="index.html">
+          <svg class="logo__mark" viewBox="0 0 48 24" aria-hidden="true">
+            <circle cx="8" cy="12" r="7" />
+            <circle cx="20.5" cy="12" r="3.5" />
+            <circle cx="29" cy="12" r="2.5" />
+            <circle cx="36" cy="12" r="1.75" />
+            <circle cx="41.5" cy="12" r="1.25" />
+            <circle cx="46" cy="12" r="0.75" />
+          </svg>
+          Шоста величина
+        </a>
+
+        <button class="menu-button" type="button" popovertarget="site-menu">Меню</button>
+
+        <div class="menu" id="site-menu" popover>
+          <nav class="nav" aria-label="Головне меню">
+            <ul class="nav__list">
+              <li><a class="nav__link" href="index.html">Головна</a></li>
+              <li><a class="nav__link" href="catalog.html">Сузір'я</a></li>
+              <li><a class="nav__link" href="item.html">Оріон</a></li>
+              <li><a class="nav__link" href="about.html">Про клуб</a></li>
+              <li><a class="nav__link" href="contact.html" aria-current="page">Записатися</a></li>
+            </ul>
+          </nav>
+
+          <fieldset class="theme">
+            <legend class="visually-hidden">Тема сайту</legend>
+            <label class="theme__option">
+              <input class="theme__input theme__input--auto" type="radio" name="theme" value="auto" checked>
+              Авто
+            </label>
+            <label class="theme__option">
+              <input class="theme__input theme__input--light" type="radio" name="theme" value="light">
+              День
+            </label>
+            <label class="theme__option">
+              <input class="theme__input theme__input--dark" type="radio" name="theme" value="dark">
+              Ніч
+            </label>
+            <label class="theme__option">
+              <input class="theme__input theme__input--red" type="radio" name="theme" value="red">
+              Червона
+            </label>
+          </fieldset>
+        </div>
+      </div>
+    </header>
+
+    <main class="main" id="content">
+      <div class="container">
+        <div class="page-head">
+          <h1 class="page-head__title">Записатися на виїзд</h1>
+          <p class="page-head__lead">
+            Це займе хвилину. Місце збору надсилаємо листом за два дні до поїздки.
+          </p>
+        </div>
+
+        <div class="booking">
+          <!--
+            Сайт не має сервера, тож форма лише перевіряє поля й відкриває thanks.html.
+            Поля з особистими даними навмисно без name: інакше ім'я, пошта й телефон
+            потрапили б в адресний рядок.
+          -->
+          <form class="form" action="thanks.html" method="get">
+            <fieldset class="form__group">
+              <legend class="form__legend">Який виїзд</legend>
+              <div class="form__row">
+                <label class="choice">
+                  <input class="choice__input" type="radio" name="trip" value="2027-01-09" required checked>
+                  <span class="choice__title">9 січня</span>
+                  <span class="choice__note">Оріон і Телець, на полі з 18:30 до 21:30</span>
+                </label>
+                <label class="choice">
+                  <input class="choice__input" type="radio" name="trip" value="2027-02-06" required>
+                  <span class="choice__title">6 лютого</span>
+                  <span class="choice__note">Близнюки, на полі з 19:00 до 22:00</span>
+                </label>
+                <label class="choice">
+                  <input class="choice__input" type="radio" name="trip" value="2027-03-06" required>
+                  <span class="choice__title">6 березня</span>
+                  <span class="choice__note">Лев, на полі з 19:45 до 22:45</span>
+                </label>
+                <label class="choice">
+                  <input class="choice__input" type="radio" name="trip" value="2027-04-10" required>
+                  <span class="choice__title">10 квітня</span>
+                  <span class="choice__note">Велика Ведмедиця, на полі з 21:45 до 00:30</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="form__group">
+              <legend class="form__legend">Про вас</legend>
+              <div class="field">
+                <label class="field__label" for="name">Ім'я</label>
+                <input class="field__control" id="name" type="text" autocomplete="name" minlength="2" required aria-describedby="name-error">
+                <p class="field__error" id="name-error">Напишіть ім'я, щонайменше дві літери.</p>
+              </div>
+              <div class="form__row">
+                <div class="field">
+                  <label class="field__label" for="email">Електронна пошта</label>
+                  <input class="field__control" id="email" type="email" autocomplete="email" required aria-describedby="email-hint email-error">
+                  <p class="field__hint" id="email-hint">Сюди надішлемо місце збору.</p>
+                  <p class="field__error" id="email-error">Перевірте адресу: потрібен знак @ і домен.</p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="phone">Телефон, якщо зручно</label>
+                  <input class="field__control" id="phone" type="tel" autocomplete="tel" pattern="\+380[0-9]{9}" aria-describedby="phone-hint phone-error">
+                  <p class="field__hint" id="phone-hint">У форматі +380XXXXXXXXX.</p>
+                  <p class="field__error" id="phone-error">Почніть із +380 і додайте дев'ять цифр без пробілів.</p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form__group">
+              <legend class="form__legend">Хто і як їде</legend>
+              <div class="field">
+                <label class="field__label" for="people">Скільки вас</label>
+                <input class="field__control field__control--short" id="people" name="people" type="number" min="1" max="6" value="1" required aria-describedby="people-error">
+                <p class="field__error" id="people-error">Від 1 до 6 людей в одній заявці.</p>
+              </div>
+
+              <label class="choice choice--plain">
+                <input class="choice__input choice__input--kids" type="checkbox" name="kids" value="yes">
+                <span class="choice__title">Серед нас є діти</span>
+              </label>
+              <div class="field form__extra form__extra--kids">
+                <label class="field__label" for="kids-age">Вік наймолодшої дитини</label>
+                <select class="field__control" id="kids-age" name="kids-age">
+                  <option value="6-8">6–8 років</option>
+                  <option value="9-12">9–12 років</option>
+                  <option value="13-17">13–17 років</option>
+                </select>
+                <p class="field__hint">Підберемо історії за віком. Молодших за шість не беремо: холодно й пізно.</p>
+              </div>
+
+              <div class="form__row">
+                <label class="choice">
+                  <input class="choice__input" type="radio" name="transport" value="bus" checked>
+                  <span class="choice__title">Клубний автобус</span>
+                  <span class="choice__note">200 гривень туди й назад</span>
+                </label>
+                <label class="choice">
+                  <input class="choice__input choice__input--car" type="radio" name="transport" value="car">
+                  <span class="choice__title">Власне авто</span>
+                  <span class="choice__note">Координати поля будуть у листі</span>
+                </label>
+              </div>
+              <p class="form__extra form__extra--car">
+                Приїздіть до початку й глушіть фари за поворотом на поле. Одна машина з дальнім світлом
+                засліплює всіх на пів години.
+              </p>
+            </fieldset>
+
+            <fieldset class="form__group">
+              <legend class="form__legend">Наостанок</legend>
+              <div class="field">
+                <label class="field__label" for="comment">Що хочете побачити найбільше?</label>
+                <textarea class="field__control field__control--area" id="comment" maxlength="400" rows="4"></textarea>
+              </div>
+              <label class="choice choice--plain">
+                <input class="choice__input" type="checkbox" required>
+                <span class="choice__title">Я розумію, що в полі буде темно й холодно</span>
+              </label>
+            </fieldset>
+
+            <div class="form__submit">
+              <p class="form__status form__status--wait" role="status">Залишилося заповнити обов'язкові поля: ім'я, пошту та згоду.</p>
+              <p class="form__status form__status--ready" role="status">Усе заповнено, можна надсилати.</p>
+              <button class="button" type="submit">Записатися на виїзд</button>
+              <p class="field__hint">Це навчальний сайт: заявка нікуди не надсилається і ніде не зберігається.</p>
+            </div>
+          </form>
+
+          <aside class="note booking__aside" aria-labelledby="pack-title">
+            <h2 class="note__title" id="pack-title">Що взяти із собою</h2>
+            <ul class="note__list">
+              <li>Одяг на десять градусів тепліший, ніж за прогнозом: доведеться стояти.</li>
+              <li>Килимок або розкладний стілець.</li>
+              <li>Термос.</li>
+              <li>Ліхтарик із червоним світлом, якщо є.</li>
+            </ul>
+            <h2 class="note__title">Зв'язок</h2>
+            <address class="contact">
+              Клуб «Шоста величина», Київ<br>
+              <a href="mailto:hello@shosta-velychyna.example">hello@shosta-velychyna.example</a>
+            </address>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="prose">
+          <p class="footer__title">Шоста величина</p>
+          <p class="footer__legal">
+            Навчальний проєкт. Клуб і його виїзди вигадані, а зорі справжні: карти побудовано за
+            координатами зір із відкритих даних
+            <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a>.
+          </p>
+        </div>
+        <nav aria-label="Сторінки сайту">
+          <ul class="footer__list">
+            <li><a class="footer__link" href="catalog.html">Усі сузір'я</a></li>
+            <li><a class="footer__link" href="item.html">Оріон зблизька</a></li>
+            <li><a class="footer__link" href="about.html#calendar">Календар виїздів</a></li>
+            <li><a class="footer__link" href="contact.html">Запис на виїзд</a></li>
+          </ul>
+        </nav>
+        <address class="contact">
+          Київ<br>
+          <a class="footer__link" href="mailto:hello@shosta-velychyna.example">hello@shosta-velychyna.example</a>
+        </address>
+      </div>
+    </footer>
+  </body>
+</html>
