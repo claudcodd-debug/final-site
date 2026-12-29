@@ -227,8 +227,8 @@ legend {
   padding: 0;
 }
 
-ul[class],
-ol[class] {
+/* :where() має нульову специфічність, тому клас компонента може повернути маркери */
+:where(ul[class], ol[class]) {
   padding: 0;
   list-style: none;
 }
@@ -786,8 +786,9 @@ i[lang="la"] {
 .sky__label {
   position: absolute;
   color: var(--color-text);
-  font-size: 0.8125rem;
+  font-size: min(0.8125rem, 4vw);
   line-height: 1;
+  white-space: nowrap;
   text-shadow: 0 0 0.25em var(--color-chart), 0 0 0.25em var(--color-chart), 0 0 0.25em var(--color-chart);
 }
 
@@ -1466,6 +1467,11 @@ i[lang="la"] {
   white-space: nowrap;
 }
 
+.star-table td:last-child,
+.star-table .table__head:last-child {
+  padding-right: 0;
+}
+
 .star-table tbody th {
   font-weight: 500;
 }
@@ -1477,7 +1483,7 @@ i[lang="la"] {
 
 .star-table__label {
   display: inline-flex;
-  gap: var(--space-2xs);
+  gap: var(--space-3xs);
   align-items: center;
   min-height: 2rem;
   cursor: pointer;
